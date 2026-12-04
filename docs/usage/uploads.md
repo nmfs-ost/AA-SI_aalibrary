@@ -130,7 +130,7 @@ It prints the `gs://` address the file went to, skips a file that's already ther
 from aalibrary.survey import LocalSurvey
 
 survey = LocalSurvey(
-    directory_path=r"C:/data/DX2301",
+    survey_directory_path=r"C:/data/DX2301",
     ship_name="Henry B. Bigelow",
     survey_name="DX2301",
     echosounder="EK80",   # or leave it out if the files sit in folders named after it (.../EK80/...)
@@ -143,6 +143,28 @@ survey.verify_gcp_uploads()         # compares checksums with the bucket
 ```
 
 See the [LocalSurvey reference](../documentation/survey.md) for everything it offers.
+
+### Threads, Processes Or One At A Time
+
+`verify_gcp_uploads()` checks many files at once. By default it uses threads, which work everywhere: a script, the Windows command prompt, Spyder, Jupyter. You can choose:
+
+```python
+survey.verify_gcp_uploads(parallel="threads")    # the default
+survey.verify_gcp_uploads(parallel="off")        # one file at a time
+survey.verify_gcp_uploads(parallel="processes")  # separate Python processes
+```
+
+`parallel` can also be given when making the `LocalSurvey` (`LocalSurvey(..., parallel="off")`), or set once for a computer with the `AALIBRARY_PARALLEL` environment variable. On a ship's PC, for example, run `setx AALIBRARY_PARALLEL off` in a Windows command prompt, then open a new one.
+
+Processes rarely make it faster: working out a file's checksum is quicker than reading the file from disk. On Windows they only work from a script whose code is under `if __name__ == "__main__":`, and not in consoles that run code without a `__main__.__spec__`, like Spyder. Where they can't work, it says why and uses threads:
+
+```python
+from aalibrary.survey import LocalSurvey
+
+if __name__ == "__main__":   # needed for processes on Windows
+    survey = LocalSurvey(survey_directory_path=r"C:/data/DX2301", ...)
+    survey.verify_gcp_uploads(parallel="processes")
+```
 
 ## Uploading A Survey/Folder `As-Is` To GCP
 
