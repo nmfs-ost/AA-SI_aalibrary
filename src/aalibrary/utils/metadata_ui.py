@@ -25,6 +25,7 @@ from aalibrary.utils.helpers import (
     parse_correct_gcp_storage_bucket_location,
     normalize_ship_name,
 )
+from aalibrary.utils.cloud_utils import setup_gcp_storage_objs
 from aalibrary.metadata import (
     create_and_upload_metadata_df_for_derived_files,
 )
@@ -35,6 +36,7 @@ from aalibrary.derived import get_all_submission_save_states_for_current_user
 def upload_submission_save_state_to_gcs(
     submission: Union[str, dict] = None,
     user_email: str = "",
+    access_token: str = None,
     debug: bool = False,
 ):
     """Uploads the submission save state to the current GCS bucket.
@@ -44,6 +46,10 @@ def upload_submission_save_state_to_gcs(
             path has been provided, then the dict will be loaded from the file.
             Defaults to None.
         user_email (str, optional): The user email as a string. Defaults to "".
+        access_token (str, optional): The access token used to authenticate
+            with GCP.
+            Defaults to None, which will use the application default
+            credentials (ADC) to authenticate.
         debug (bool, optional): Whether or not to print debug statements.
             Defaults to False.
 
@@ -67,9 +73,6 @@ def upload_submission_save_state_to_gcs(
         # Load the submission dict from the file path
         with open(submission, "r", encoding="utf-8") as f:
             submission = json.load(f)
-
-    # Get the current GCP bucket name
-    bucket_name = get_current_gcp_bucket_name()
 
     # Create a file name for the save state.
     file_name = "tugboat_submission_save_state.json"
@@ -99,8 +102,9 @@ def upload_submission_save_state_to_gcs(
     )
 
     # Upload the submission save state to GCS
-    client = storage.Client()
-    bucket = client.bucket(bucket_name)
+    _, bucket_name, bucket = setup_gcp_storage_objs(
+        access_token=access_token
+    )
     blob = bucket.blob(gcs_path)
 
     # Convert the submission dict to JSON string
@@ -147,6 +151,7 @@ def get_all_save_states_for_user(user_email: str = "") -> dict:
 def get_users_save_state_for_survey(
     survey_name: str = "",
     user_email: str = "",
+    access_token: str = None,
 ) -> Union[dict, None]:
     """Gets the submission save state for the current user for a specific
     survey from GCS.
@@ -154,6 +159,10 @@ def get_users_save_state_for_survey(
     Args:
         survey_name (str, optional): The survey name string. Defaults to "".
         user_email (str, optional): The user email as a string. Defaults to "".
+        access_token (str, optional): The access token used to authenticate
+            with GCP.
+            Defaults to None, which will use the application default
+            credentials (ADC) to authenticate.
 
     Returns:
         dict: The submission save state dict if one has been found. Returns
@@ -165,9 +174,7 @@ def get_users_save_state_for_survey(
     save_state_gcs_path = all_save_states.get(survey_name, "")
     # Download the save state as a JSON
     if save_state_gcs_path:
-        client = storage.Client()
-        bucket_name = get_current_gcp_bucket_name()
-        bucket = client.bucket(bucket_name)
+        _, _, bucket = setup_gcp_storage_objs(access_token=access_token)
         blob = bucket.blob(save_state_gcs_path)
         save_state_json = blob.download_as_text()
         save_state_dict = json.loads(save_state_json)
