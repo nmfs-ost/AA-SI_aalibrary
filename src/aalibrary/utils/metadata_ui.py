@@ -102,9 +102,7 @@ def upload_submission_save_state_to_gcs(
     )
 
     # Upload the submission save state to GCS
-    _, bucket_name, bucket = setup_gcp_storage_objs(
-        access_token=access_token
-    )
+    _, bucket_name, bucket = setup_gcp_storage_objs(access_token=access_token)
     blob = bucket.blob(gcs_path)
 
     # Convert the submission dict to JSON string
@@ -132,11 +130,18 @@ def upload_submission_save_state_to_gcs(
     print(f"Submission save state uploaded to {gcs_path}.")
 
 
-def get_all_save_states_for_user(user_email: str = "") -> dict:
+def get_all_save_states_for_user(
+    user_email: str = "",
+    access_token: str = None,
+) -> dict:
     """Gets all of the submission save states for the current user from GCS.
 
     Args:
         user_email (str, optional): The user email as a string. Defaults to "".
+        access_token (str, optional): The access token used to authenticate
+            with GCP.
+            Defaults to None, which will use the application default
+            credentials (ADC) to authenticate.
 
     Returns:
         dict: A dictionary where the keys are the survey_names that have
@@ -144,7 +149,8 @@ def get_all_save_states_for_user(user_email: str = "") -> dict:
     """
 
     return get_all_submission_save_states_for_current_user(
-        user_email=user_email
+        user_email=user_email,
+        access_token=access_token,
     )
 
 
