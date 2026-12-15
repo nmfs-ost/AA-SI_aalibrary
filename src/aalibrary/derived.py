@@ -49,12 +49,17 @@ def search_derived_products_in_gcp(): ...
 
 def get_all_submission_save_states_for_current_user(
     user_email: str = "",
+    access_token: str = None,
 ) -> List[str]:
     """Gets a list of URIs for all submission save states for the current user
     (the one that is logged into gcloud).
 
     Args:
         user_email (str, optional): The user email as a string. Defaults to "".
+        access_token (str, optional): The access token used to authenticate
+            with GCP.
+            Defaults to None, which will use the application default
+            credentials (ADC) to authenticate.
 
     Returns:
         dict: A dictionary where the keys are the survey_names that have
@@ -73,6 +78,7 @@ def get_all_submission_save_states_for_current_user(
         list_all_objects_in_gcp_bucket_location(
             location=blob_path,
             bucket_name=config.get_current_gcp_bucket_name(),
+            access_token=access_token,
         )
     )
     all_submission_save_states = {}
