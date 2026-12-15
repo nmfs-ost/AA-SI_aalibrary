@@ -3,6 +3,7 @@
 import os
 import configparser
 import sys
+import subprocess
 import traceback
 from typing import List, Tuple
 from azure.storage.filedatalake import DataLakeServiceClient
@@ -24,6 +25,7 @@ from aalibrary.config import (
     get_current_gcp_bucket_name,
     get_current_odl_credentials,
     OCEAN_DATA_LAKE_STORAGE_ACCOUNT_URL,
+    set_current_odl_credentials,
 )
 
 
@@ -129,6 +131,15 @@ def setup_gcp_storage_objs(
     return (gcp_stor_client, gcp_bucket_name, gcp_bucket)
 
 
+def run_az_command(args):
+    # sys.executable ensures it uses the exact Python environment where azure-cli is installed
+    command = [sys.executable, "-m", "azure.cli"] + args
+
+    # Runs the command and streams output directly to your console (important for az login prompts)
+    result = subprocess.run(command, check=True)
+    return result
+
+
 def sign_in_to_odl_with_interactive_browser_broker() -> str:
     """Signs in to the Ocean Data Lake (ODL) using the Interactive Browser
     Broker method. This will open a browser window for the user to sign in with
@@ -162,6 +173,10 @@ def sign_in_to_odl_with_interactive_browser_broker() -> str:
     credential = InteractiveBrowserBrokerCredential(
         parent_window_handle=current_window_handle
     )
+    # Use the Azure storage scope to get credentials for Azure Blob Storage.
+    odl_token = credential.get_token("https://storage.azure.com/.default")
+    # Store the credential in an environment variable for future use.
+    set_current_odl_credentials(odl_token.token)
 
     return credential
 
@@ -802,7 +817,9 @@ def bq_query_to_pandas(client: bigquery.Client = None, query: str = ""):
 
 
 def list_all_objects_in_gcp_bucket_location(
-    location: str = "", bucket_name: str = ""
+    location: str = "",
+    bucket_name: str = "",
+    access_token: str = None,
 ) -> List[str]:
     """Gets all of the files within a GCP storage bucket location.
 
@@ -812,6 +829,10 @@ def list_all_objects_in_gcp_bucket_location(
             Ex. "NCEI/Reuben_Lasker/RL2107"
         bucket_name (str, optional): The name of the GCP storage bucket to use.
             Defaults to the bucket name set by aalibrary.config.
+        access_token (str, optional): The access token used to authenticate
+            with GCP.
+            Defaults to None, which will use the application default
+            credentials (ADC) to authenticate.
 
     Returns:
         List[str]: A list of strings containing all URIs for each file in the
@@ -819,8 +840,13 @@ def list_all_objects_in_gcp_bucket_location(
     """
     if bucket_name == "":
         bucket_name = get_current_gcp_bucket_name()
-    storage_client = storage.Client()
-    gcp_bucket = storage_client.bucket(bucket_name)
+    if access_token:
+        _, _, gcp_bucket = setup_gcp_storage_objs(
+            gcp_bucket_name=bucket_name, access_token=access_token
+        )
+    else:
+        storage_client = storage.Client()
+        gcp_bucket = storage_client.bucket(bucket_name)
 
     all_blobs_in_this_location = []
     for blob in gcp_bucket.list_blobs(prefix=location):
@@ -1001,10 +1027,12 @@ if __name__ == "__main__":
     #     )
     # )
 
-    print(
-        len(
-            list_all_objects_in_gcp_bucket_location(
-                location="HDD/Henry_B_Bigelow/HB2407/",
-            )
-        )
-    )
+    # print(
+    #     len(
+    #         list_all_objects_in_gcp_bucket_location(
+    #             location="HDD/Henry_B_Bigelow/HB2407/",
+    #         )
+    #     )
+    # )
+
+    run_az_command(["login"])
