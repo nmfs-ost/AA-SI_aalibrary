@@ -153,6 +153,19 @@ def get_current_gcp_bucket_name() -> str:
     return os.getenv("AALIBRARY_GCP_BUCKET_NAME")
 
 
+def set_current_odl_credentials(credentials: str) -> None:
+    """Sets the current ODL credentials to use.
+
+    Args:
+        credentials (str): The ODL credentials to set.
+    """
+    os.environ["AALIBRARY_ODL_CREDENTIALS"] = credentials
+    logger.debug("You are now using the specified ODL credentials.")
+
+
 def get_current_odl_credentials() -> str:
-    """Returns the current ODL credentials being used."""
+    """Returns the current ODL credentials being used.
+    NOTE: If none are set, please use
+    `cloud_utils.sign_in_to_odl_with_interactive_browser_broker()` to set them.
+    """
     return os.getenv("AALIBRARY_ODL_CREDENTIALS")
