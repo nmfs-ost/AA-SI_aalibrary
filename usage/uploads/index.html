@@ -734,6 +734,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Uploading A Whole Survey With LocalSurvey">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#threads-processes-or-one-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threads, Processes Or One At A Time
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1552,6 +1569,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Uploading A Whole Survey With LocalSurvey">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#threads-processes-or-one-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threads, Processes Or One At A Time
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1694,7 +1728,7 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aalibrary.survey</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalSurvey</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">survey</span> <span class="o">=</span> <span class="n">LocalSurvey</span><span class="p">(</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">directory_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">"C:/data/DX2301"</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">survey_directory_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">"C:/data/DX2301"</span><span class="p">,</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">ship_name</span><span class="o">=</span><span class="s2">"Henry B. Bigelow"</span><span class="p">,</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">survey_name</span><span class="o">=</span><span class="s2">"DX2301"</span><span class="p">,</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">echosounder</span><span class="o">=</span><span class="s2">"EK80"</span><span class="p">,</span>   <span class="c1"># or leave it out if the files sit in folders named after it (.../EK80/...)</span>
@@ -1706,26 +1740,40 @@
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">survey</span><span class="o">.</span><span class="n">verify_gcp_uploads</span><span class="p">()</span>         <span class="c1"># compares checksums with the bucket</span>
 </span></code></pre></div>
 <p>See the <a href="../../documentation/survey/">LocalSurvey reference</a> for everything it offers.</p>
+<h3 id="threads-processes-or-one-at-a-time">Threads, Processes Or One At A Time</h3>
+<p><code>verify_gcp_uploads()</code> checks many files at once. By default it uses threads, which work everywhere: a script, the Windows command prompt, Spyder, Jupyter. You can choose:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">survey</span><span class="o">.</span><span class="n">verify_gcp_uploads</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="s2">"threads"</span><span class="p">)</span>    <span class="c1"># the default</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">survey</span><span class="o">.</span><span class="n">verify_gcp_uploads</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="s2">"off"</span><span class="p">)</span>        <span class="c1"># one file at a time</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">survey</span><span class="o">.</span><span class="n">verify_gcp_uploads</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="s2">"processes"</span><span class="p">)</span>  <span class="c1"># separate Python processes</span>
+</span></code></pre></div>
+<p><code>parallel</code> can also be given when making the <code>LocalSurvey</code> (<code>LocalSurvey(..., parallel="off")</code>), or set once for a computer with the <code>AALIBRARY_PARALLEL</code> environment variable. On a ship's PC, for example, run <code>setx AALIBRARY_PARALLEL off</code> in a Windows command prompt, then open a new one.</p>
+<p>Processes rarely make it faster: working out a file's checksum is quicker than reading the file from disk. On Windows they only work from a script whose code is under <code>if __name__ == "__main__":</code>, and not in consoles that run code without a <code>__main__.__spec__</code>, like Spyder. Where they can't work, it says why and uses threads:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aalibrary.survey</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalSurvey</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>   <span class="c1"># needed for processes on Windows</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">survey</span> <span class="o">=</span> <span class="n">LocalSurvey</span><span class="p">(</span><span class="n">survey_directory_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">"C:/data/DX2301"</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">survey</span><span class="o">.</span><span class="n">verify_gcp_uploads</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="s2">"processes"</span><span class="p">)</span>
+</span></code></pre></div>
 <h2 id="uploading-a-surveyfolder-as-is-to-gcp">Uploading A Survey/Folder <code>As-Is</code> To GCP</h2>
 <p>If you would like to upload a folder to the GCP storage bucket as-is, you can use this function.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aalibrary.egress</span><span class="w"> </span><span class="kn">import</span> <span class="n">upload_folder_as_is_to_gcp</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aalibrary.utils.cloud_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup_gcp_storage_objs</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Here we specify the project and bucket we would like to upload to</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">gcp_stor_client</span><span class="p">,</span> <span class="n">gcp_bucket_name</span><span class="p">,</span> <span class="n">gcp_bucket</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">setup_gcp_storage_objs</span><span class="p">(</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="n">project_id</span><span class="o">=</span><span class="s2">"ggn-nmfs-aa-dev-1"</span><span class="p">,</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="n">gcp_bucket_name</span><span class="o">=</span><span class="s2">"ggn-nmfs-aa-dev-1-data"</span><span class="p">,</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="p">)</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">)</span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="c1"># You can also specify a 'destination prefix'; used for putting the folder</span>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="c1"># in a certain place within the bucket.</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="n">upload_folder_as_is_to_gcp</span><span class="p">(</span>
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    <span class="n">local_folder_path</span><span class="o">=</span><span class="s2">"./test_data_dir/Reuben_Lasker/"</span><span class="p">,</span>
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="n">gcp_bucket</span><span class="o">=</span><span class="n">gcp_bucket</span><span class="p">,</span>
-</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="n">destination_prefix</span><span class="o">=</span><span class="s2">"other/deletable/"</span><span class="p">,</span>
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aalibrary.egress</span><span class="w"> </span><span class="kn">import</span> <span class="n">upload_folder_as_is_to_gcp</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aalibrary.utils.cloud_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup_gcp_storage_objs</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Here we specify the project and bucket we would like to upload to</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">gcp_stor_client</span><span class="p">,</span> <span class="n">gcp_bucket_name</span><span class="p">,</span> <span class="n">gcp_bucket</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">setup_gcp_storage_objs</span><span class="p">(</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">project_id</span><span class="o">=</span><span class="s2">"ggn-nmfs-aa-dev-1"</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="n">gcp_bucket_name</span><span class="o">=</span><span class="s2">"ggn-nmfs-aa-dev-1-data"</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="p">)</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="p">)</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="c1"># You can also specify a 'destination prefix'; used for putting the folder</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="c1"># in a certain place within the bucket.</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="n">upload_folder_as_is_to_gcp</span><span class="p">(</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="n">local_folder_path</span><span class="o">=</span><span class="s2">"./test_data_dir/Reuben_Lasker/"</span><span class="p">,</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="n">gcp_bucket</span><span class="o">=</span><span class="n">gcp_bucket</span><span class="p">,</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="n">destination_prefix</span><span class="o">=</span><span class="s2">"other/deletable/"</span><span class="p">,</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="uploading-to-ocean-data-lake">Uploading To Ocean Data Lake</h2>
 <p>!!! note: Your ability to upload data to the Ocean Data Lake depends on your permission level. Most are granted read-only permissions, and you might have to reach out to get permission to upload.</p>
@@ -1750,7 +1798,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 4, 2026 19:33:54 UTC">November 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 14:45:56 UTC">December 4, 2026</span>
   </span>
 
     

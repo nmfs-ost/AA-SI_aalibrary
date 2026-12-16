@@ -2638,6 +2638,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parallel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="parallel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel.parallel_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parallel_mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel.run_in_parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_in_parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel.why_processes_cannot_run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        why_processes_cannot_run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aalibrary.utils.raw_fetch_schedule_builder" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5796,6 +5846,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parallel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="parallel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel.parallel_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parallel_mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel.run_in_parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_in_parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.parallel.why_processes_cannot_run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        why_processes_cannot_run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aalibrary.utils.raw_fetch_schedule_builder" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6854,6 +6954,14 @@
             <td>
               <div class="doc-md-description">
                 <p>This file contains code pertaining to auxiliary functions related to parsing</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="parallel (aalibrary.utils.parallel)" href="#aalibrary.utils.parallel">parallel</a></code></td>
+            <td>
+              <div class="doc-md-description">
+                <p>Running one function over many files: with threads, with processes, or</p>
               </div>
             </td>
           </tr>
@@ -34537,6 +34645,609 @@ variable for future use.</p>
 </span><span id="aalibrary.utils.odl_utils.list_odl_containers--source--__span-0-33"><a id="aalibrary.utils.odl_utils.list_odl_containers--source--__codelineno-0-33" name="aalibrary.utils.odl_utils.list_odl_containers--source--__codelineno-0-33"></a>    <span class="n">containers</span> <span class="o">=</span> <span class="p">[</span><span class="n">container</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">container</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">list_containers</span><span class="p">()]</span>
 </span><span id="aalibrary.utils.odl_utils.list_odl_containers--source--__span-0-34"><a id="aalibrary.utils.odl_utils.list_odl_containers--source--__codelineno-0-34" name="aalibrary.utils.odl_utils.list_odl_containers--source--__codelineno-0-34"></a>
 </span><span id="aalibrary.utils.odl_utils.list_odl_containers--source--__span-0-35"><a id="aalibrary.utils.odl_utils.list_odl_containers--source--__codelineno-0-35" name="aalibrary.utils.odl_utils.list_odl_containers--source--__codelineno-0-35"></a>    <span class="k">return</span> <span class="n">containers</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="aalibrary.utils.parallel" class="doc doc-heading">
+            <code>parallel</code>
+
+
+</h2>
+
+    <div class="doc doc-contents ">
+
+        <p>Running one function over many files: with threads, with processes, or
+one at a time (issue #30).</p>
+<p><code>run_in_parallel(func, items, parallel)</code> is <code>[func(item) for item in items]</code>
+with a progress bar, run three ways:</p>
+<ul>
+<li>"threads" (the default): several at a time in this Python process. Works
+  everywhere: scripts, Spyder, Jupyter, the Windows command prompt.</li>
+<li>"processes": several at a time in separate Python processes. On Windows
+  (and macOS) each worker starts a new Python that imports the script that's
+  running, so this only works from a script whose code is under
+  <code>if __name__ == "__main__":</code>, and not in consoles that run code without a
+  <code>__main__.__spec__</code> (Spyder, for one). Where it can't work, or the
+  process pool fails to start, it says why and uses threads instead.</li>
+<li>"off": one at a time, nothing in parallel.</li>
+</ul>
+<p>The default can be set for a computer with the AALIBRARY_PARALLEL
+environment variable (e.g. <code>setx AALIBRARY_PARALLEL off</code> on Windows), so
+no code needs changing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Functions:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="parallel_mode(parallel=None) (aalibrary.utils.parallel.parallel_mode)" href="#aalibrary.utils.parallel.parallel_mode">parallel_mode</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The way to run: one of "threads", "processes" or "off".</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="run_in_parallel(func, items, parallel=None, desc='', leave=False) (aalibrary.utils.parallel.run_in_parallel)" href="#aalibrary.utils.parallel.run_in_parallel">run_in_parallel</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p><code>[func(item) for item in items]</code>, run with threads, processes or one at</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="why_processes_cannot_run() (aalibrary.utils.parallel.why_processes_cannot_run)" href="#aalibrary.utils.parallel.why_processes_cannot_run">why_processes_cannot_run</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Why a pool of worker processes can't be started from here, or None</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.utils.parallel.parallel_mode" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">parallel_mode</span><span class="p">(</span><span class="n">parallel</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The way to run: one of "threads", "processes" or "off".</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>parallel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"threads", "processes" or
+"off" (True means "threads", False means "off"). Defaults to None:
+the AALIBRARY_PARALLEL environment variable if it's set, else
+"threads".</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"threads", "processes" or "off".</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/utils/parallel.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-85">85</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-57"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-57" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-57"></a><span class="k">def</span><span class="w"> </span><span class="nf">parallel_mode</span><span class="p">(</span><span class="n">parallel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-58"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-58" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-58"></a><span class="w">    </span><span class="sd">"""The way to run: one of "threads", "processes" or "off".</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-59"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-59" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-59"></a>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-60"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-60" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-60"></a><span class="sd">    Args:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-61"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-61" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-61"></a><span class="sd">        parallel (str | bool | None, optional): "threads", "processes" or</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-62"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-62" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-62"></a><span class="sd">            "off" (True means "threads", False means "off"). Defaults to None:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-63"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-63" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-63"></a><span class="sd">            the AALIBRARY_PARALLEL environment variable if it's set, else</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-64"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-64" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-64"></a><span class="sd">            "threads".</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-65"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-65" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-65"></a>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-66"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-66" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-66"></a><span class="sd">    Returns:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-67"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-67" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-67"></a><span class="sd">        str: "threads", "processes" or "off".</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-68"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-68" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-68"></a><span class="sd">    """</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-69"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-69" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-69"></a>    <span class="n">source</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-70"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-70" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-70"></a>    <span class="k">if</span> <span class="n">parallel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-71"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-71" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-71"></a>        <span class="n">from_env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ENV_VAR</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-72"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-72" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-72"></a>        <span class="k">if</span> <span class="n">from_env</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-73"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-73" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-73"></a>            <span class="n">source</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" (from the </span><span class="si">{</span><span class="n">ENV_VAR</span><span class="si">}</span><span class="s2"> environment variable)"</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-74"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-74" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-74"></a>        <span class="n">parallel</span> <span class="o">=</span> <span class="n">from_env</span> <span class="ow">or</span> <span class="s2">"threads"</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-75"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-75" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-75"></a>    <span class="k">if</span> <span class="n">parallel</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-76"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-76" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-76"></a>        <span class="k">return</span> <span class="s2">"threads"</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-77"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-77" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-77"></a>    <span class="k">if</span> <span class="n">parallel</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-78"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-78" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-78"></a>        <span class="k">return</span> <span class="s2">"off"</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-79"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-79" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-79"></a>    <span class="n">mode</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">parallel</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-80"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-80" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-80"></a>    <span class="n">mode</span> <span class="o">=</span> <span class="n">_ALIASES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-81"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-81" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-81"></a>    <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MODES</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-82"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-82" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-82"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-83"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-83" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-83"></a>            <span class="sa">f</span><span class="s2">"parallel must be one of </span><span class="si">{</span><span class="n">MODES</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">parallel</span><span class="si">!r}{</span><span class="n">source</span><span class="si">}</span><span class="s2">."</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-84"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-84" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-84"></a>        <span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.parallel_mode--source--__span-0-85"><a id="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-85" name="aalibrary.utils.parallel.parallel_mode--source--__codelineno-0-85"></a>    <span class="k">return</span> <span class="n">mode</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.utils.parallel.run_in_parallel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">run_in_parallel</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">parallel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p><code>[func(item) for item in items]</code>, run with threads, processes or one at
+a time, with a progress bar.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required. Takes one item. For "processes" it must be
+importable (defined at the top level of a module).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>items</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required. The items, e.g. file paths.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parallel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"threads", "processes" or
+"off". Defaults to None: the AALIBRARY_PARALLEL environment
+variable, else "threads". When processes can't be used here, it
+says why and uses threads.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>desc</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The progress bar's label. Defaults to "".</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>leave</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to keep the progress bar when done.
+Defaults to False.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>list</code></td>            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The results, in the order of <code>items</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/utils/parallel.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-224">224</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-170"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-170" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-170"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_in_parallel</span><span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-171"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-171" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-171"></a>    <span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-172"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-172" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-172"></a>    <span class="n">items</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-173"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-173" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-173"></a>    <span class="n">parallel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-174"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-174" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-174"></a>    <span class="n">desc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-175"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-175" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-175"></a>    <span class="n">leave</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-176"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-176" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-176"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-177"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-177" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-177"></a><span class="w">    </span><span class="sd">"""`[func(item) for item in items]`, run with threads, processes or one at</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-178"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-178" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-178"></a><span class="sd">    a time, with a progress bar.</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-179"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-179" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-179"></a>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-180"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-180" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-180"></a><span class="sd">    Args:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-181"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-181" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-181"></a><span class="sd">        func (Callable): Required. Takes one item. For "processes" it must be</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-182"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-182" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-182"></a><span class="sd">            importable (defined at the top level of a module).</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-183"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-183" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-183"></a><span class="sd">        items (Iterable): Required. The items, e.g. file paths.</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-184"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-184" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-184"></a><span class="sd">        parallel (str | bool | None, optional): "threads", "processes" or</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-185"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-185" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-185"></a><span class="sd">            "off". Defaults to None: the AALIBRARY_PARALLEL environment</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-186"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-186" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-186"></a><span class="sd">            variable, else "threads". When processes can't be used here, it</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-187"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-187" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-187"></a><span class="sd">            says why and uses threads.</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-188"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-188" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-188"></a><span class="sd">        desc (str, optional): The progress bar's label. Defaults to "".</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-189"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-189" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-189"></a><span class="sd">        leave (bool, optional): Whether to keep the progress bar when done.</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-190"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-190" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-190"></a><span class="sd">            Defaults to False.</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-191"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-191" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-191"></a>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-192"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-192" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-192"></a><span class="sd">    Returns:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-193"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-193" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-193"></a><span class="sd">        list: The results, in the order of `items`.</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-194"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-194" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-194"></a><span class="sd">    """</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-195"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-195" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-195"></a>    <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-196"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-196" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-196"></a>    <span class="n">mode</span> <span class="o">=</span> <span class="n">parallel_mode</span><span class="p">(</span><span class="n">parallel</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-197"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-197" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-197"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-198"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-198" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-198"></a>        <span class="k">return</span> <span class="p">[]</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-199"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-199" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-199"></a>    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"processes"</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-200"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-200" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-200"></a>        <span class="n">problem</span> <span class="o">=</span> <span class="n">why_processes_cannot_run</span><span class="p">()</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-201"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-201" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-201"></a>        <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-202"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-202" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-202"></a>            <span class="k">try</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-203"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-203" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-203"></a>                <span class="k">return</span> <span class="n">process_map</span><span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-204"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-204" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-204"></a>                    <span class="n">func</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">chunksize</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="n">desc</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="n">leave</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-205"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-205" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-205"></a>                <span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-206"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-206" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-206"></a>            <span class="k">except</span> <span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-207"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-207" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-207"></a>                <span class="n">BrokenProcessPool</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-208"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-208" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-208"></a>                <span class="n">pickle</span><span class="o">.</span><span class="n">PicklingError</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-209"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-209" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-209"></a>                <span class="ne">AttributeError</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-210"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-210" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-210"></a>                <span class="ne">RuntimeError</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-211"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-211" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-211"></a>                <span class="ne">OSError</span><span class="p">,</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-212"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-212" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-212"></a>            <span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-213"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-213" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-213"></a>                <span class="k">if</span> <span class="n">_failed_in_func</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-214"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-214" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-214"></a>                    <span class="k">raise</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-215"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-215" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-215"></a>                <span class="n">problem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"the worker processes failed (</span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">)"</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-216"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-216" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-216"></a>        <span class="nb">print</span><span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-217"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-217" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-217"></a>            <span class="sa">f</span><span class="s2">"NOTE: using threads instead of processes: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">. To stop "</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-218"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-218" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-218"></a>            <span class="sa">f</span><span class="s1">'trying processes, pass parallel="threads" (or "off"), or set '</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-219"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-219" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-219"></a>            <span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="n">ENV_VAR</span><span class="si">}</span><span class="s2"> environment variable to threads or off."</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-220"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-220" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-220"></a>        <span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-221"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-221" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-221"></a>        <span class="n">mode</span> <span class="o">=</span> <span class="s2">"threads"</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-222"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-222" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-222"></a>    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"threads"</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-223"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-223" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-223"></a>        <span class="k">return</span> <span class="n">thread_map</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">chunksize</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="n">desc</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="n">leave</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.run_in_parallel--source--__span-0-224"><a id="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-224" name="aalibrary.utils.parallel.run_in_parallel--source--__codelineno-0-224"></a>    <span class="k">return</span> <span class="p">[</span><span class="n">func</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="n">desc</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="n">leave</span><span class="p">)]</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.utils.parallel.why_processes_cannot_run" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">why_processes_cannot_run</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Why a pool of worker processes can't be started from here, or None
+when it can.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>str | None: The reason, in plain words, or None.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/utils/parallel.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-120">120</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-88"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-88" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-88"></a><span class="k">def</span><span class="w"> </span><span class="nf">why_processes_cannot_run</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-89"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-89" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-89"></a><span class="w">    </span><span class="sd">"""Why a pool of worker processes can't be started from here, or None</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-90"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-90" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-90"></a><span class="sd">    when it can.</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-91"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-91" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-91"></a>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-92"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-92" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-92"></a><span class="sd">    Returns:</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-93"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-93" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-93"></a><span class="sd">        str | None: The reason, in plain words, or None.</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-94"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-94" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-94"></a><span class="sd">    """</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-95"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-95" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-95"></a>    <span class="n">main</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__main__"</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-96"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-96" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-96"></a>    <span class="k">if</span> <span class="n">main</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">main</span><span class="p">,</span> <span class="s2">"__spec__"</span><span class="p">):</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-97"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-97" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-97"></a>        <span class="c1"># multiprocessing reads __main__.__spec__ to start each worker; this</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-98"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-98" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-98"></a>        <span class="c1"># is the AttributeError in issue #30.</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-99"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-99" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-99"></a>        <span class="k">return</span> <span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-100"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-100" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-100"></a>            <span class="s2">"this Python session runs code without a `__main__.__spec__` "</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-101"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-101" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-101"></a>            <span class="s2">"(Spyder and some other consoles do), which worker processes "</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-102"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-102" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-102"></a>            <span class="s2">"need"</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-103"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-103" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-103"></a>        <span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-104"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-104" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-104"></a>    <span class="n">method</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">get_start_method</span><span class="p">(</span><span class="n">allow_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-105"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-105" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-105"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># not set yet: the first one listed is the default</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-106"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-106" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-106"></a>        <span class="n">method</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">get_all_start_methods</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-107"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-107" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-107"></a>    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"fork"</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-108"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-108" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-108"></a>        <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># workers are copies of this process; nothing re-runs</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-109"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-109" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-109"></a>    <span class="c1"># "spawn" (Windows, macOS) or "forkserver": each worker is a new Python</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-110"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-110" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-110"></a>    <span class="c1"># that runs the main script again, except the code under its</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-111"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-111" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-111"></a>    <span class="c1"># `if __name__ == "__main__":`.</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-112"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-112" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-112"></a>    <span class="n">main_file</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">main</span><span class="p">,</span> <span class="s2">"__file__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-113"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-113" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-113"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">main_file</span><span class="p">:</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-114"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-114" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-114"></a>        <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># an interactive session: there's no script to re-run</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-115"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-115" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-115"></a>    <span class="k">if</span> <span class="n">_called_under_main_guard</span><span class="p">(</span><span class="n">main</span><span class="p">,</span> <span class="n">main_file</span><span class="p">):</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-116"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-116" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-116"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-117"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-117" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-117"></a>    <span class="k">return</span> <span class="p">(</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-118"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-118" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-118"></a>        <span class="s1">'the script isn</span><span class="se">\'</span><span class="s1">t run under `if __name__ == "__main__":`, so each '</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-119"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-119" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-119"></a>        <span class="s2">"worker process would run the whole script again"</span>
+</span><span id="aalibrary.utils.parallel.why_processes_cannot_run--source--__span-0-120"><a id="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-120" name="aalibrary.utils.parallel.why_processes_cannot_run--source--__codelineno-0-120"></a>    <span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
