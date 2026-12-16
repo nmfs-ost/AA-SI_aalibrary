@@ -926,6 +926,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aalibrary.config.set_current_odl_credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_current_odl_credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aalibrary.config.use_custom_gcp_environment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2092,6 +2103,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aalibrary.config.set_current_odl_credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_current_odl_credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aalibrary.config.use_custom_gcp_environment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2884,6 +2906,14 @@ resources.</p>
               </td>
             </tr>
             <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="set_current_odl_credentials(credentials) (aalibrary.config.set_current_odl_credentials)" href="#aalibrary.config.set_current_odl_credentials">set_current_odl_credentials</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Sets the current ODL credentials to use.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
               <td><code><a class="autorefs autorefs-internal" title="use_custom_gcp_environment(project_id, bucket_name) (aalibrary.config.use_custom_gcp_environment)" href="#aalibrary.config.use_custom_gcp_environment">use_custom_gcp_environment</a></code></td>
               <td>
                 <div class="doc-md-description">
@@ -2998,16 +3028,92 @@ resources.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Returns the current ODL credentials being used.</p>
+        <p>Returns the current ODL credentials being used.
+NOTE: If none are set, please use
+<code>cloud_utils.sign_in_to_odl_with_interactive_browser_broker()</code> to set them.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/aalibrary/config.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-156">156</a></span>
-<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-157">157</a></span>
-<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-158">158</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-156"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-156" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-156"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_current_odl_credentials</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-157"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-157" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-157"></a><span class="w">    </span><span class="sd">"""Returns the current ODL credentials being used."""</span>
-</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-158"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-158" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-158"></a>    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"AALIBRARY_ODL_CREDENTIALS"</span><span class="p">)</span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#aalibrary.config.get_current_odl_credentials--source--__codelineno-0-171">171</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-166"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-166" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-166"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_current_odl_credentials</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-167"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-167" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-167"></a><span class="w">    </span><span class="sd">"""Returns the current ODL credentials being used.</span>
+</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-168"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-168" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-168"></a><span class="sd">    NOTE: If none are set, please use</span>
+</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-169"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-169" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-169"></a><span class="sd">    `cloud_utils.sign_in_to_odl_with_interactive_browser_broker()` to set them.</span>
+</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-170"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-170" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-170"></a><span class="sd">    """</span>
+</span><span id="aalibrary.config.get_current_odl_credentials--source--__span-0-171"><a id="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-171" name="aalibrary.config.get_current_odl_credentials--source--__codelineno-0-171"></a>    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"AALIBRARY_ODL_CREDENTIALS"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.config.set_current_odl_credentials" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">set_current_odl_credentials</span><span class="p">(</span><span class="n">credentials</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Sets the current ODL credentials to use.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>credentials</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ODL credentials to set.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/config.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#aalibrary.config.set_current_odl_credentials--source--__codelineno-0-163">163</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-156"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-156" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-156"></a><span class="k">def</span><span class="w"> </span><span class="nf">set_current_odl_credentials</span><span class="p">(</span><span class="n">credentials</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-157"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-157" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-157"></a><span class="w">    </span><span class="sd">"""Sets the current ODL credentials to use.</span>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-158"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-158" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-158"></a>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-159"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-159" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-159"></a><span class="sd">    Args:</span>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-160"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-160" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-160"></a><span class="sd">        credentials (str): The ODL credentials to set.</span>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-161"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-161" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-161"></a><span class="sd">    """</span>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-162"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-162" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-162"></a>    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"AALIBRARY_ODL_CREDENTIALS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">credentials</span>
+</span><span id="aalibrary.config.set_current_odl_credentials--source--__span-0-163"><a id="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-163" name="aalibrary.config.set_current_odl_credentials--source--__codelineno-0-163"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"You are now using the specified ODL credentials."</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
