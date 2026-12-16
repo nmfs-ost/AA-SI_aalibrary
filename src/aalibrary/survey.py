@@ -17,7 +17,6 @@ import atexit
 from google.cloud import storage
 import boto3
 from tqdm import tqdm
-from tqdm.contrib.concurrent import thread_map, process_map
 
 # For pytests-sake
 if __package__ is None or __package__ == "":
@@ -36,6 +35,7 @@ if __package__ is None or __package__ == "":
         _get_single_local_file_crc32c_checksum_multi_process,
     )
     from utils.gcp_utils import get_gcp_file_checksum
+    from utils.parallel import parallel_mode, run_in_parallel
     from raw_file import RawFile
     from config import VALID_ECHOSOUNDERS
 
@@ -55,6 +55,7 @@ else:
         _get_single_local_file_crc32c_checksum_multi_process,
     )
     from aalibrary.utils.gcp_utils import get_gcp_file_checksum
+    from aalibrary.utils.parallel import parallel_mode, run_in_parallel
     from aalibrary.raw_file import RawFile
     from aalibrary.config import VALID_ECHOSOUNDERS
 
@@ -376,6 +377,10 @@ class LocalSurvey:
             aalibrary is configured for.
         gcp_bucket_name (str, optional): The bucket's name. Defaults to the
             one aalibrary is configured for.
+        parallel (str, optional): How `verify_gcp_uploads()` works on many
+            files at once: "threads", "processes" or "off" (one at a time).
+            Defaults to None: the AALIBRARY_PARALLEL environment variable if
+            set, else "threads". See `aalibrary.utils.parallel`.
         debug (bool, optional): Whether or not to print debug statements.
             Defaults to False.
 
@@ -402,6 +407,7 @@ class LocalSurvey:
     gcp_bucket: storage.Client.bucket = None
     gcp_project_id: str = None
     gcp_bucket_name: str = None
+    parallel: str = None
     missing_or_incorrectly_uploaded_files: set = set()
     # Get all valid and normalized ICES ship names
     valid_ICES_ship_names = ices_ship_names.get_all_ices_ship_names(
@@ -1116,16 +1122,32 @@ class LocalSurvey:
         ] = gcp_crc32c_checksum
 
     def verify_gcp_uploads(
-        self, reupload_incorrectly_uploaded_files: bool = False
+        self,
+        reupload_incorrectly_uploaded_files: bool = False,
+        parallel: str | bool | None = None,
     ):
         """Verifies the files that have been uploaded to GCP using file
         checksums. Gives a printout of the number of files that have/haven't
         been uploaded.
 
+        Example:
+            ```python
+            local_survey.verify_gcp_uploads()                 # threads
+            local_survey.verify_gcp_uploads(parallel="off")   # one at a time
+            ```
+
         Args:
             reupload_incorrectly_uploaded_files (bool, optional): If True,
                 reuploads files that were incorrectly uploaded.
                 Defaults to False.
+            parallel (str | bool, optional): How to work on many files at
+                once: "threads", "processes" or "off" (one at a time; False
+                works too). Defaults to None: the LocalSurvey's `parallel`,
+                else the AALIBRARY_PARALLEL environment variable, else
+                "threads". "processes" needs a script with its code under
+                `if __name__ == "__main__":` on Windows; where processes can't
+                run, it says why and uses threads. See
+                `aalibrary.utils.parallel`.
         """
         # Go through all files in the directory and verify their checksums with
         # the files in GCP.
@@ -1135,15 +1157,21 @@ class LocalSurvey:
         files_uploaded_incorrectly_size_in_bytes = 0
         files_not_uploaded = 0
         files_not_uploaded_size_in_bytes = 0
+        if parallel is None:
+            parallel = self.parallel
+        # This run's findings only (the class-level set is shared by every
+        # LocalSurvey, and would keep files from earlier runs).
+        self.missing_or_incorrectly_uploaded_files = set()
         print("VERIFYING FILES...")
-        # Get the GCP CRC32C checksums for all files in the directory using
-        # a multi-threaded approach.
-        thread_map(
+        # Get the GCP CRC32C checksums for all files in the directory, several
+        # at a time unless parallel="off" (issue #30).
+        run_in_parallel(
             self._get_single_file_gcp_checksum,
             list(self.all_file_paths_in_directory.keys()),
-            chunksize=1,
+            parallel=(
+                "off" if parallel_mode(parallel) == "off" else "threads"
+            ),
             desc="Getting GCP CRC32C Checksums",
-            leave=False,
         )
         # pprint.pprint(
         #     [
@@ -1166,12 +1194,13 @@ class LocalSurvey:
             is not None
         ]
         # multiprocessing_results is [(file_path, checksum),(...]
-        multi_processing_results = process_map(
+        # Threads by default: processes fail in consoles like Spyder and in
+        # Windows scripts without `if __name__ == "__main__":` (issue #30).
+        multi_processing_results = run_in_parallel(
             _get_single_local_file_crc32c_checksum_multi_process,
             uploaded_file_paths,
-            chunksize=1,
+            parallel=parallel,
             desc="Calculating Local CRC32C Checksums for Uploaded Files",
-            leave=False,
         )
         # Update the main dict with the resulting checksums.
         for file_path, checksum in multi_processing_results:
