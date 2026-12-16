@@ -9,6 +9,7 @@ import json
 
 import boto3
 from google.cloud import bigquery
+from google.oauth2.credentials import Credentials
 import numpy as np
 import pandas as pd
 import pandas_gbq
@@ -290,6 +291,7 @@ def create_and_upload_metadata_df_for_derived_files(
     echosounder: str = "",
     user_email: str = "",
     file_exists_in_gcp: bool = None,
+    access_token: str = None,
     debug: bool = False,
 ):
     """Creates a metadata file with appropriate information. Then uploads it
@@ -312,6 +314,10 @@ def create_and_upload_metadata_df_for_derived_files(
         user_email (str, optional): The user email as a string. Defaults to "".
         file_exists_in_gcp (bool, optional): Whether or not the file exists in
             GCP. Defaults to None.
+        access_token (str, optional): The access token used to authenticate
+            with GCP.
+            Defaults to None, which will use the application default
+            credentials (ADC) to authenticate.
         debug (bool, optional): Whether or not to print debug statements.
             Defaults to False.
     """
@@ -362,12 +368,18 @@ def create_and_upload_metadata_df_for_derived_files(
         print(aalibrary_metadata_df)
         logging.debug(aalibrary_metadata_df)
 
+    if access_token:
+        creds = Credentials(token=access_token)
+    else:
+        creds = None
+
     # Upload to GCP BigQuery
     pandas_gbq.to_gbq(
         dataframe=aalibrary_metadata_df,
         destination_table=DERIVED_FILE_METADATA_TABLE,
         project_id=config.get_current_gcp_project_id(),
         if_exists="append",
+        credentials=creds,
     )
 
     return

@@ -124,6 +124,7 @@ def upload_submission_save_state_to_gcs(
         ship_name=ship_name_normalized,
         user_email=user_email,
         file_exists_in_gcp=file_exists_in_gcp,
+        access_token=access_token,
         debug=debug,
     )
 
