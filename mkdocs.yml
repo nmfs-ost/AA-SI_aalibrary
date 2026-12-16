@@ -63,6 +63,7 @@ nav:
     - "Utils": documentation/utils.md
     - "RawFile": documentation/raw_file.md
     - "LocalSurvey": documentation/survey.md
+    - "Echosounder Types": documentation/echosounder_types.md
     - "Tugboat API": documentation/tugboat_api.md
     - "Console Tools": documentation/console_tools.md
     - "Console Products & Provenance": documentation/console_provenance.md
