@@ -176,7 +176,7 @@ def get_users_save_state_for_survey(
     """
 
     survey_name = survey_name.upper()
-    all_save_states = get_all_save_states_for_user(user_email=user_email)
+    all_save_states = get_all_save_states_for_user(user_email=user_email, access_token=access_token)
     save_state_gcs_path = all_save_states.get(survey_name, "")
     # Download the save state as a JSON
     if save_state_gcs_path:
