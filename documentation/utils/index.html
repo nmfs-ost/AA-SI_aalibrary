@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/noaa_favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2829,6 +2829,56 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ship_folders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ship_folders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders.bucket_folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bucket_folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders.report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders.standardize_ship_folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        standardize_ship_folder
+      
+    </span>
+  </a>
   
 </li>
         
@@ -6046,6 +6096,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ship_folders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ship_folders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders.bucket_folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bucket_folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders.report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aalibrary.utils.ship_folders.standardize_ship_folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        standardize_ship_folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aalibrary.utils.sonar_checker" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6978,6 +7078,14 @@
             <td>
               <div class="doc-md-description">
                 <p>aa_evr_draw.py  —  Interactive echogram region drawing via Bokeh.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="ship_folders (aalibrary.utils.ship_folders)" href="#aalibrary.utils.ship_folders">ship_folders</a></code></td>
+            <td>
+              <div class="doc-md-description">
+                <p>One folder name per ship in the storage bucket (issue #26).</p>
               </div>
             </td>
           </tr>
@@ -36898,6 +37006,495 @@ to last vertex).  Degenerate polygons (&lt; 2 points) are skipped.</p>
 </span><span id="aalibrary.utils.region_draw.write_evr--source--__span-0-115"><a id="aalibrary.utils.region_draw.write_evr--source--__codelineno-0-115" name="aalibrary.utils.region_draw.write_evr--source--__codelineno-0-115"></a>
 </span><span id="aalibrary.utils.region_draw.write_evr--source--__span-0-116"><a id="aalibrary.utils.region_draw.write_evr--source--__codelineno-0-116" name="aalibrary.utils.region_draw.write_evr--source--__codelineno-0-116"></a>    <span class="n">evr_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 </span><span id="aalibrary.utils.region_draw.write_evr--source--__span-0-117"><a id="aalibrary.utils.region_draw.write_evr--source--__codelineno-0-117" name="aalibrary.utils.region_draw.write_evr--source--__codelineno-0-117"></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EVR written → </span><span class="si">{</span><span class="n">evr_path</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">valid</span><span class="p">)</span><span class="si">}</span><span class="s2"> region(s))"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="aalibrary.utils.ship_folders" class="doc doc-heading">
+            <code>ship_folders</code>
+
+
+</h2>
+
+    <div class="doc doc-contents ">
+
+        <p>One folder name per ship in the storage bucket (issue #26).</p>
+<p>aalibrary files a ship's data under one folder name, its normalized name
+(<code>helpers.normalize_ship_name</code>: "Henry B. Bigelow" -&gt; "Henry_B_Bigelow").
+The directory uploaders, LocalSurvey, RawFile, the metadata and the download
+functions all use it. A path typed by hand can spell the ship another way
+("HDD/Henry B. Bigelow/..."), which would start a second folder for the same
+ship. <code>standardize_ship_folder</code> spells the ship's folder the standard way in
+such a path; <code>bucket_folder</code> builds the standard folder to begin with.</p>
+<p>The ship's folder is the one after the data source in aalibrary's layout,
+<code>&lt;data source&gt;/&lt;ship&gt;/&lt;survey&gt;/...</code> with the data source one of
+<code>config.VALID_DATA_SOURCES</code> (NCEI, OMAO, HDD, TEST). Other paths are left
+as they are.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Functions:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="bucket_folder(data_source, ship_name, survey_name, echosounder='', *more) (aalibrary.utils.ship_folders.bucket_folder)" href="#aalibrary.utils.ship_folders.bucket_folder">bucket_folder</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The standard folder for a survey's files in the bucket, ending in "/",</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="report(change) (aalibrary.utils.ship_folders.report)" href="#aalibrary.utils.ship_folders.report">report</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Prints a change <code>standardize_ship_folder</code> made, once per session.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="standardize_ship_folder(path) (aalibrary.utils.ship_folders.standardize_ship_folder)" href="#aalibrary.utils.ship_folders.standardize_ship_folder">standardize_ship_folder</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The bucket path with its ship folder spelled the standard way.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.utils.ship_folders.bucket_folder" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bucket_folder</span><span class="p">(</span><span class="n">data_source</span><span class="p">,</span> <span class="n">ship_name</span><span class="p">,</span> <span class="n">survey_name</span><span class="p">,</span> <span class="n">echosounder</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="o">*</span><span class="n">more</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The standard folder for a survey's files in the bucket, ending in "/",
+for building a <code>gcp_storage_bucket_location</code> by hand.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <blockquote>
+<blockquote>
+<blockquote>
+<p>bucket_folder("HDD", "Henry B. Bigelow", "DX2301", "EK80", "test")
+'HDD/Henry_B_Bigelow/DX2301/EK80/test/'</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data_source</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required. One of ["NCEI", "OMAO", "HDD", "TEST"].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ship_name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required. The ship's name, written any way.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>survey_name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required. The survey name/identifier.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>echosounder</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The echosounder, e.g. "EK80". Defaults
+to "": none.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>*more</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Any further folders, e.g. "test".</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder, e.g. "HDD/Henry_B_Bigelow/DX2301/EK80/".</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/utils/ship_folders.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-100">100</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-66"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-66" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-66"></a><span class="k">def</span><span class="w"> </span><span class="nf">bucket_folder</span><span class="p">(</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-67"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-67" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-67"></a>    <span class="n">data_source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-68"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-68" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-68"></a>    <span class="n">ship_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-69"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-69" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-69"></a>    <span class="n">survey_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-70"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-70" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-70"></a>    <span class="n">echosounder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-71"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-71" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-71"></a>    <span class="o">*</span><span class="n">more</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-72"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-72" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-72"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-73"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-73" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-73"></a><span class="w">    </span><span class="sd">"""The standard folder for a survey's files in the bucket, ending in "/",</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-74"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-74" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-74"></a><span class="sd">    for building a `gcp_storage_bucket_location` by hand.</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-75"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-75" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-75"></a>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-76"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-76" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-76"></a><span class="sd">    Example:</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-77"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-77" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-77"></a><span class="sd">        &gt;&gt;&gt; bucket_folder("HDD", "Henry B. Bigelow", "DX2301", "EK80", "test")</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-78"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-78" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-78"></a><span class="sd">        'HDD/Henry_B_Bigelow/DX2301/EK80/test/'</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-79"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-79" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-79"></a>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-80"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-80" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-80"></a><span class="sd">    Args:</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-81"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-81" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-81"></a><span class="sd">        data_source (str): Required. One of ["NCEI", "OMAO", "HDD", "TEST"].</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-82"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-82" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-82"></a><span class="sd">        ship_name (str): Required. The ship's name, written any way.</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-83"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-83" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-83"></a><span class="sd">        survey_name (str): Required. The survey name/identifier.</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-84"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-84" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-84"></a><span class="sd">        echosounder (str, optional): The echosounder, e.g. "EK80". Defaults</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-85"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-85" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-85"></a><span class="sd">            to "": none.</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-86"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-86" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-86"></a><span class="sd">        *more (str): Any further folders, e.g. "test".</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-87"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-87" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-87"></a>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-88"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-88" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-88"></a><span class="sd">    Returns:</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-89"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-89" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-89"></a><span class="sd">        str: The folder, e.g. "HDD/Henry_B_Bigelow/DX2301/EK80/".</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-90"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-90" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-90"></a><span class="sd">    """</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-91"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-91" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-91"></a>    <span class="k">if</span> <span class="n">data_source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VALID_DATA_SOURCES</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-92"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-92" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-92"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-93"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-93" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-93"></a>            <span class="sa">f</span><span class="s2">"data_source must be one of </span><span class="si">{</span><span class="n">VALID_DATA_SOURCES</span><span class="si">}</span><span class="s2">, not "</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-94"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-94" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-94"></a>            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data_source</span><span class="si">!r}</span><span class="s2">."</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-95"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-95" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-95"></a>        <span class="p">)</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-96"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-96" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-96"></a>    <span class="n">ship</span> <span class="o">=</span> <span class="n">normalize_ship_name</span><span class="p">(</span><span class="n">ship_name</span><span class="p">)</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-97"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-97" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-97"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">ship</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">survey_name</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-98"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-98" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-98"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A ship name and a survey name are needed."</span><span class="p">)</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-99"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-99" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-99"></a>    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">data_source</span><span class="p">,</span> <span class="n">ship</span><span class="p">,</span> <span class="n">survey_name</span><span class="p">,</span> <span class="n">echosounder</span><span class="p">,</span> <span class="o">*</span><span class="n">more</span><span class="p">]</span>
+</span><span id="aalibrary.utils.ship_folders.bucket_folder--source--__span-0-100"><a id="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-100" name="aalibrary.utils.ship_folders.bucket_folder--source--__codelineno-0-100"></a>    <span class="k">return</span> <span class="s2">"/"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"/"</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.utils.ship_folders.report" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">report</span><span class="p">(</span><span class="n">change</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Prints a change <code>standardize_ship_folder</code> made, once per session.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/utils/ship_folders.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.report--source--__codelineno-0-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.utils.ship_folders.report--source--__span-0-53"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-53" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-53"></a><span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">change</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-54"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-54" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-54"></a><span class="w">    </span><span class="sd">"""Prints a change `standardize_ship_folder` made, once per session."""</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-55"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-55" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-55"></a>    <span class="k">if</span> <span class="n">change</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">change</span> <span class="ow">in</span> <span class="n">_reported</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-56"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-56" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-56"></a>        <span class="k">return</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-57"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-57" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-57"></a>    <span class="n">_reported</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">change</span><span class="p">)</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-58"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-58" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-58"></a>    <span class="n">written</span><span class="p">,</span> <span class="n">standard</span> <span class="o">=</span> <span class="n">change</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-59"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-59" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-59"></a>    <span class="nb">print</span><span class="p">(</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-60"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-60" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-60"></a>        <span class="sa">f</span><span class="s2">"NOTE: filing under the ship folder `</span><span class="si">{</span><span class="n">standard</span><span class="si">}</span><span class="s2">` (aalibrary's folder "</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-61"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-61" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-61"></a>        <span class="sa">f</span><span class="s2">"name for this ship), not `</span><span class="si">{</span><span class="n">written</span><span class="si">}</span><span class="s2">` as written. To keep it as "</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-62"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-62" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-62"></a>        <span class="s2">"written, pass standardize_ship_folder=False."</span>
+</span><span id="aalibrary.utils.ship_folders.report--source--__span-0-63"><a id="aalibrary.utils.ship_folders.report--source--__codelineno-0-63" name="aalibrary.utils.ship_folders.report--source--__codelineno-0-63"></a>    <span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="aalibrary.utils.ship_folders.standardize_ship_folder" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">standardize_ship_folder</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The bucket path with its ship folder spelled the standard way.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required. An object path within the bucket, with forward
+slashes and no bucket name, e.g.
+"HDD/Henry B. Bigelow/DX2301/EK80/test/D20231017-T211129.idx".</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, <span title="tuple">tuple</span>[<span title="str">str</span>, <span title="str">str</span>] | None]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The path (changed or not), and (the folder name as written, the
+standard name) when it was changed, else None. E.g.
+("HDD/Henry_B_Bigelow/DX2301/EK80/test/D20231017-T211129.idx",
+("Henry B. Bigelow", "Henry_B_Bigelow")).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/aalibrary/utils/ship_folders.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-50">50</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-27"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-27" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">standardize_ship_folder</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-28"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-28" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-28"></a><span class="w">    </span><span class="sd">"""The bucket path with its ship folder spelled the standard way.</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-29"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-29" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-29"></a>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-30"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-30" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-30"></a><span class="sd">    Args:</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-31"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-31" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-31"></a><span class="sd">        path (str): Required. An object path within the bucket, with forward</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-32"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-32" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-32"></a><span class="sd">            slashes and no bucket name, e.g.</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-33"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-33" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-33"></a><span class="sd">            "HDD/Henry B. Bigelow/DX2301/EK80/test/D20231017-T211129.idx".</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-34"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-34" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-34"></a>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-35"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-35" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-35"></a><span class="sd">    Returns:</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-36"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-36" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-36"></a><span class="sd">        tuple: The path (changed or not), and (the folder name as written, the</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-37"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-37" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-37"></a><span class="sd">            standard name) when it was changed, else None. E.g.</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-38"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-38" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-38"></a><span class="sd">            ("HDD/Henry_B_Bigelow/DX2301/EK80/test/D20231017-T211129.idx",</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-39"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-39" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-39"></a><span class="sd">            ("Henry B. Bigelow", "Henry_B_Bigelow")).</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-40"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-40" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-40"></a><span class="sd">    """</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-41"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-41" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-41"></a>    <span class="n">parts</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-42"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-42" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-42"></a>    <span class="c1"># &lt;data source&gt;/&lt;ship&gt;/&lt;at least one more part&gt;: the last part is the file.</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-43"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-43" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-43"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VALID_DATA_SOURCES</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-44"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-44" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-44"></a>        <span class="k">return</span> <span class="n">path</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-45"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-45" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-45"></a>    <span class="n">written</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-46"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-46" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-46"></a>    <span class="n">standard</span> <span class="o">=</span> <span class="n">normalize_ship_name</span><span class="p">(</span><span class="n">written</span><span class="p">)</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-47"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-47" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-47"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">standard</span> <span class="ow">or</span> <span class="n">standard</span> <span class="o">==</span> <span class="n">written</span><span class="p">:</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-48"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-48" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-48"></a>        <span class="k">return</span> <span class="n">path</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-49"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-49" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-49"></a>    <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">standard</span>
+</span><span id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__span-0-50"><a id="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-50" name="aalibrary.utils.ship_folders.standardize_ship_folder--source--__codelineno-0-50"></a>    <span class="k">return</span> <span class="s2">"/"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">),</span> <span class="p">(</span><span class="n">written</span><span class="p">,</span> <span class="n">standard</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
