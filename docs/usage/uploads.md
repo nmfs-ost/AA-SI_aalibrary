@@ -122,6 +122,32 @@ It prints the `gs://` address the file went to, skips a file that's already ther
 
 `file_type` is the file name suffix (e.g. "raw", "idx", "nc", without the dot); it's taken from the file name when you leave it out.
 
+### One Folder Per Ship
+
+aalibrary files each ship under one folder name, its normalized name: "Henry B. Bigelow", "HENRY B. BIGELOW" and NCEI's "Henry_B._Bigelow" all become `Henry_B_Bigelow`. That's the folder the directory uploaders, `LocalSurvey`, `RawFile`, the metadata and the download functions use.
+
+A location you type is held to the same rule. The folder right after the data source (`HDD/`, `NCEI/`, `OMAO/` or `TEST/`) is the ship's, and it's spelled the standard way, so typing the ship's name differently doesn't start a second folder for it. It says when it does this:
+
+```python
+upload_file_to_gcp_storage_bucket(
+    file_location=f,
+    gcp_storage_bucket_location="HDD/Henry B. Bigelow/DX2301/EK80/test/",
+)
+# NOTE: filing under the ship folder `Henry_B_Bigelow` (aalibrary's folder name for this ship), ...
+# -> HDD/Henry_B_Bigelow/DX2301/EK80/test/D20231017-T211129.idx
+```
+
+Only the ship's folder changes; the other folders, and paths that don't start with a data source, are used as written. To keep a location exactly as written, pass `standardize_ship_folder=False`.
+
+To build a location by hand, `bucket_folder` gives the standard folder:
+
+```python
+from aalibrary.utils.ship_folders import bucket_folder
+
+bucket_folder("HDD", "Henry B. Bigelow", "DX2301", "EK80", "test")
+# -> "HDD/Henry_B_Bigelow/DX2301/EK80/test/"
+```
+
 ## Uploading A Whole Survey With `LocalSurvey`
 
 `LocalSurvey` looks through a survey's folder, subfolders included, and works out where every file belongs in the bucket. You can then upload them all and check the uploads by checksum. It uploads files only: no BigQuery metadata, and no ICES check on the ship name.

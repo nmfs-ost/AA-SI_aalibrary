@@ -22,7 +22,7 @@ if __package__ is None or __package__ == "":
     import metadata
     import ices_ship_names
     from raw_file import RawFile
-    from utils import cloud_utils, helpers
+    from utils import cloud_utils, helpers, ship_folders
     from utils.helpers import check_for_assertion_errors
 else:
     # uses current package visibility
@@ -30,7 +30,7 @@ else:
     from aalibrary import metadata
     from aalibrary import ices_ship_names
     from aalibrary.raw_file import RawFile
-    from aalibrary.utils import cloud_utils, helpers
+    from aalibrary.utils import cloud_utils, helpers, ship_folders
     from aalibrary.utils.helpers import check_for_assertion_errors
 
 _log = logging.getLogger(__name__)
@@ -850,6 +850,7 @@ def _upload_file(
     force_upload: bool = False,
     verbose: bool = True,
     debug: bool = False,
+    standardize_ship_folder: bool = True,
 ) -> tuple:
     """upload_file_to_gcp_storage_bucket, returning (status, object path):
     status is "uploaded", "exists" (it was already there) or "failed"."""
@@ -863,6 +864,15 @@ def _upload_file(
         gcp_storage_bucket_location = _bucket_object_path(
             gcp_storage_bucket_location, file_name, gcp_bucket
         )
+        if standardize_ship_folder:
+            # One folder per ship: the same name the standard location uses
+            # (issue #26).
+            gcp_storage_bucket_location, change = (
+                ship_folders.standardize_ship_folder(
+                    gcp_storage_bucket_location
+                )
+            )
+            ship_folders.report(change)
     else:
         gcp_storage_bucket_location = (
             helpers.parse_correct_gcp_storage_bucket_location(
@@ -950,6 +960,7 @@ def upload_file_to_gcp_storage_bucket(
     is_derived_product: bool = False,
     verbose: bool = True,
     debug: bool = False,
+    standardize_ship_folder: bool = True,
 ):
     """Safely uploads one local file to the storage bucket. Files already in
     the bucket aren't uploaded again. Upload errors are reported, not raised.
@@ -961,6 +972,11 @@ def upload_file_to_gcp_storage_bucket(
       folder, e.g. "HDD/Henry_B_Bigelow/DX2301/EK80/test/" (the file name is
       added). Back slashes, a leading "gs://bucket/" or the bucket's name are
       all accepted. The names, file type and flags below are then not used.
+      The ship's folder (the one after the data source) is spelled the way
+      aalibrary files that ship everywhere else, e.g. "HDD/Henry B. Bigelow/"
+      becomes "HDD/Henry_B_Bigelow/", so one ship never gets two folders; it
+      says so when it changes one. `utils.ship_folders.bucket_folder()`
+      builds the standard folder for you.
     * Or leave it out, and the standard location is built from the names and
       flags (the one the directory uploaders and the download functions use).
       For echosounder files that needs `ship_name`, `survey_name`,
@@ -1016,6 +1032,9 @@ def upload_file_to_gcp_storage_bucket(
             Defaults to True.
         debug (bool, optional): Whether or not to print debug statements.
             Defaults to False.
+        standardize_ship_folder (bool, optional): Spell the ship's folder in
+            `gcp_storage_bucket_location` the standard way (see above).
+            Defaults to True. False keeps the location exactly as written.
 
     Returns:
         str: The object path within the bucket when the file is there (just
@@ -1039,6 +1058,7 @@ def upload_file_to_gcp_storage_bucket(
         is_derived_product=is_derived_product,
         verbose=verbose,
         debug=debug,
+        standardize_ship_folder=standardize_ship_folder,
     )
     return None if status == "failed" else gcp_storage_bucket_location
 

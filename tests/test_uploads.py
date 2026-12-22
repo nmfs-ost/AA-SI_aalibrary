@@ -184,7 +184,9 @@ def _upload(f: Path, bucket, **overrides):
 
 
 _OMIT = object()
-WANTED = "HDD/Henry B. Bigelow/DX2301/EK80/test/D20231017-T211129.idx"
+# His test folder, with the ship's folder spelled the way aalibrary files the
+# ship everywhere (issue #26: one folder per ship, however it's typed).
+WANTED = "HDD/Henry_B_Bigelow/DX2301/EK80/test/D20231017-T211129.idx"
 
 
 # ------------------------------------------- issue #25: upload one file
