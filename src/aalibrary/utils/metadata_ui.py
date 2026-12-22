@@ -1,13 +1,16 @@
-"""This file contains the functions utilized by the metadata UI for interacting
-with tugboat submissions and more within GCS. These should all be helpers
-functions.
+"""This file contains the functions utilized by the metadata UI (also known as
+the metadata manager) for interacting with tugboat submissions and more within
+GCS. These should all be helpers functions.
 """
 
 from typing import Union
-
+import logging
 import json
 
-from google.cloud import storage
+from google.oauth2.credentials import Credentials
+import pandas as pd
+import pandas_gbq
+
 
 from aalibrary import config
 
@@ -177,7 +180,9 @@ def get_users_save_state_for_survey(
     """
 
     survey_name = survey_name.upper()
-    all_save_states = get_all_save_states_for_user(user_email=user_email, access_token=access_token)
+    all_save_states = get_all_save_states_for_user(
+        user_email=user_email, access_token=access_token
+    )
     save_state_gcs_path = all_save_states.get(survey_name, "")
     # Download the save state as a JSON
     if save_state_gcs_path:
@@ -188,6 +193,99 @@ def get_users_save_state_for_survey(
         return save_state_dict
     else:
         return {}
+
+
+def create_and_upload_cruise_metadata_df_to_bq(
+    cruise_id: str = "",
+    segment_id: str = "",
+    package_id: str = "",
+    master_release_date: str = "",
+    ship: str = "",
+    ship_uuid: str = "",
+    departure_port: str = "",
+    departure_date: str = "",
+    arrival_port: str = "",
+    arrival_date: str = "",
+    sea_area: str = "",
+    cruise_title: str = "",
+    cruise_purpose: str = "",
+    cruise_description: str = "",
+    metadata_author: str = "",
+    sponsors: str = "",
+    funders: str = "",
+    scientists: str = "",
+    projects: str = "",
+    instruments: str = "",
+    package_instruments: str = "",
+    calibration_file_path: str = "",
+    access_token: str = None,
+    debug: bool = False,
+):
+    """Creates and uploads the cruise metadata row to BigQuery for a particular
+    cruise.
+
+    Each param corresponds to a column in the cruise metadata table in BigQuery
+    so you will have to look at the BQ schema to get the description
+    of each column.
+    """
+    # First, we create the cruise metadata json object using our parameters.
+    cruise_metadata_json = {
+        "CRUISE_ID": cruise_id,
+        "SEGMENT_ID": segment_id,
+        "PACKAGE_ID": package_id,
+        "MASTER_RELEASE_DATE": master_release_date,
+        "SHIP": ship,
+        "SHIP_UUID": ship_uuid,
+        "DEPARTURE_PORT": departure_port,
+        "DEPARTURE_DATE": departure_date,
+        "ARRIVAL_PORT": arrival_port,
+        "ARRIVAL_DATE": arrival_date,
+        "SEA_AREA": sea_area,
+        "CRUISE_TITLE": cruise_title,
+        "CRUISE_PURPOSE": cruise_purpose,
+        "CRUISE_DESCRIPTION": cruise_description,
+        "METADATA_AUTHOR": metadata_author,
+        "SPONSORS": sponsors,
+        "FUNDERS": funders,
+        "SCIENTISTS": scientists,
+        "PROJECTS": projects,
+        "INSTRUMENTS": instruments,
+        "PACKAGE_INSTRUMENTS": package_instruments,
+        "CALIBRATION_FILE_PATH": calibration_file_path,
+    }
+
+    # We convert it to a DataFrame.
+    cruise_metadata_df = pd.json_normalize(cruise_metadata_json)
+    # We modify certain columns, such as datetime to match BQ format.
+    cruise_metadata_df["MASTER_RELEASE_DATE"] = pd.to_datetime(
+        cruise_metadata_df["MASTER_RELEASE_DATE"], format="%Y-%m-%d %H:%M:%S"
+    )
+    cruise_metadata_df["DEPARTURE_DATE"] = pd.to_datetime(
+        cruise_metadata_df["DEPARTURE_DATE"], format="%Y-%m-%d %H:%M:%S"
+    )
+    cruise_metadata_df["ARRIVAL_DATE"] = pd.to_datetime(
+        cruise_metadata_df["ARRIVAL_DATE"], format="%Y-%m-%d %H:%M:%S"
+    )
+
+    if debug:
+        print(cruise_metadata_df)
+        logging.debug(cruise_metadata_df)
+
+    # If an access token is provided, we use it to authenticate with GCP.
+    if access_token:
+        creds = Credentials(token=access_token)
+    else:
+        creds = None
+    # We upload the DataFrame to BigQuery.
+    pandas_gbq.to_gbq(
+        dataframe=cruise_metadata_df,
+        destination_table="ncei_cruise_metadata",
+        project_id=config.get_current_gcp_project_id(),
+        if_exists="append",
+        credentials=creds,
+    )
+
+    return
 
 
 if __name__ == "__main__":
